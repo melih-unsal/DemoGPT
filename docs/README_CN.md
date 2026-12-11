@@ -47,6 +47,14 @@ https://github.com/melih-unsal/DemoGPT/assets/34304254/8991e296-b6fe-4817-bd08-4
 
 请访问我们的[文档站点](https://melih-unsal.github.io/DemoGPT-Docs/)，查看完整的操作文档和指南
 
+> [!TIP]
+> **DemoGPT 作者的新项目：[nightskill](https://github.com/melih-unsal/nightskill)，让你的智能体在一夜之间学会任何应用。**
+> DemoGPT 帮你构建智能体，nightskill 教它们使用真实的软件：指定一个桌面应用（Linux、Windows、macOS）或网页应用，一组智能体会在沙盒中探索它，记住有效的操作，并生成经过验证的 Agent Skills 和可用于 Claude Code、Codex、Gemini CLI 等任意 MCP 客户端的 MCP 服务器。开源，一条 `docker compose up` 即可运行。
+
+<p align="center">
+<a href="https://github.com/melih-unsal/nightskill"><img src="https://raw.githubusercontent.com/melih-unsal/nightskill/main/docs/social-preview.png" alt="nightskill: your agents learn any app overnight, while you sleep" width="600px"></a>
+</p>
+
 ## 📑 目录
 
 - [简介](#-简介)

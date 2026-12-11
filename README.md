@@ -41,6 +41,14 @@
 <a href="https://huggingface.co/spaces/melihunsal/demogpt"><img src="https://img.shields.io/badge/%F0%9F%A4%97-Spaces-yellow"></a>
 </p>
 
+> [!TIP]
+> **New from the creator of DemoGPT: [nightskill](https://github.com/melih-unsal/nightskill), your agents learn any app overnight.**
+> DemoGPT helps you build agents. nightskill teaches them to use real software: point it at a desktop app (Linux, Windows, macOS) or a web app, and a team of agents explores it in a sandbox, remembers what works, and turns it into verified Agent Skills and an MCP server for Claude Code, Codex, Gemini CLI or any MCP client. Open source, runs with `docker compose up`.
+
+<p align="center">
+<a href="https://github.com/melih-unsal/nightskill"><img src="https://raw.githubusercontent.com/melih-unsal/nightskill/main/docs/social-preview.png" alt="nightskill: your agents learn any app overnight, while you sleep" width="600px"></a>
+</p>
+
 ## 📑 Table of Contents
 
 - [Introduction](#-introduction)
