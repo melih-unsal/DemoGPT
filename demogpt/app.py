@@ -65,6 +65,7 @@ openai_api_key = st.sidebar.text_input(
 openai_api_base = st.sidebar.text_input(
     "Open AI base URL",
     placeholder="https://api.openai.com/v1",
+    value=os.getenv("OPENAI_API_BASE", os.getenv("OPENAI_BASE_URL", "")),
 )
 
 # models = (
@@ -78,8 +79,26 @@ openai_api_base = st.sidebar.text_input(
 #     "gpt-4-0613",
 # )
 
-models = DemoGPT.get_available_models(openai_api_key)
+DEFAULT_MODELS = [
+    "gpt-4o-mini",
+    "gpt-4o",
+    "gpt-4-turbo",
+    "gpt-3.5-turbo",
+]
 
+models = DemoGPT.get_available_models(openai_api_key, openai_api_base)
+
+if not models:
+    if openai_api_key:
+        models_error = DemoGPT.last_models_error or "The model list could not be retrieved."
+        st.sidebar.warning(
+            "Could not verify the OpenAI API key or fetch the available models. "
+            "Make sure the key is correct, that your account has credits, and that your "
+            "network allows access to the OpenAI API. If you use a custom or Azure base "
+            f"URL, check the value above. Details: {models_error}",
+            icon="⚠️",
+        )
+    models = DEFAULT_MODELS
 
 model_name = st.sidebar.selectbox("Model", models)
 

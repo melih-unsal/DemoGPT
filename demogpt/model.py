@@ -16,6 +16,8 @@ from demogpt.utils import (getCodeSnippet, getCodeSnippetSeperate,
 
 
 class DemoGPT:
+    last_models_error = None
+
     def __init__(
         self,
         openai_api_key=os.getenv("OPENAI_API_KEY", ""),
@@ -24,8 +26,9 @@ class DemoGPT:
         plan_max_steps = 3,
         openai_api_base="",
     ):
+        openai_api_key = (openai_api_key or "").strip()
         assert len(
-            openai_api_key.strip()
+            openai_api_key
         ), "Either give openai_api_key as an argument or put it in the environment variable"
         self.model_name = model_name
         self.openai_api_key = openai_api_key
@@ -46,18 +49,30 @@ Upgrade your access through OpenAI's platform.
 Opt for another model that you have access to and give it another whirl.
 We appreciate your understanding and look forward to seeing what you create! 😊
             """
-        self.available_models = self.get_available_models(openai_api_key)
+        self.available_models = self.get_available_models(openai_api_key, openai_api_base)
         self._initLlm()
     
     @classmethod
-    def get_available_models(cls, openai_api_key):
+    def get_available_models(cls, openai_api_key, openai_api_base=""):
+        """Return the GPT models available to the given API key.
+
+        An empty list is returned instead of raising when the models endpoint
+        cannot be reached so that the UI can surface a clearer message. The
+        last error is kept on the class so callers can display it.
+        """
+        cls.last_models_error = None
+        openai_api_key = (openai_api_key or "").strip()
         if not openai_api_key:
             return []
         try:
-            client = OpenAI(api_key = openai_api_key)
+            client_kwargs = {"api_key": openai_api_key}
+            if openai_api_base:
+                client_kwargs["base_url"] = openai_api_base
+            client = OpenAI(**client_kwargs)
             models = client.models.list()
             return [model.id for model in models.data if "gpt" in model.id]
         except Exception as e:
+            cls.last_models_error = str(e)
             return []
         
         
@@ -81,26 +96,12 @@ We appreciate your understanding and look forward to seeing what you create! �
         self.model_name = model_name
         
         assert self.model_name, f"No model is selected, the selected model is {self.model_name}" 
-        assert self.model_name in self.available_models , self.gpt4_message.format(model_name=self.model_name)
-                
-        Chains.setLlm(
-            self.model_name, self.openai_api_key, openai_api_base=self.openai_api_base, has_gpt4=self.hasGPT4
-        )
-        TaskChains.setLlm(
-            self.model_name, self.openai_api_key, openai_api_base=self.openai_api_base
-        )
-        TaskChainsSeperate.setLlm(
-            self.model_name, self.openai_api_key, openai_api_base=self.openai_api_base
-        )
-        Chains.setLlm(
-            self.model_name, self.openai_api_key, openai_api_base=self.openai_api_base, has_gpt4=self.hasGPT4
-        )
-        TaskChains.setLlm(
-            self.model_name, self.openai_api_key, openai_api_base=self.openai_api_base
-        )
-        TaskChainsSeperate.setLlm(
-            self.model_name, self.openai_api_key, openai_api_base=self.openai_api_base
-        )
+        # Only enforce availability when the models endpoint could be reached.
+        # If it failed (network, proxy, custom base URL), let the actual API
+        # call report the real error instead of a misleading access message.
+        if self.available_models:
+            assert self.model_name in self.available_models , self.gpt4_message.format(model_name=self.model_name)
+        self._initLlm()
 
     def __repr__(self) -> str:
         return f"DemoGPT(model_name='{self.model_name}',max_steps={self.max_steps})"
@@ -342,7 +343,7 @@ with st.form(key="form"):
     st.title('{title}')
 {inputs}
     submit_button = st.form_submit_button(label='Submit')
-    if not openai_api_key.startswith('sk-'):
+    if not openai_api_key:
         st.warning('Please enter your OpenAI API key!', icon='⚠')
     if submit_button:
 {outputs}
