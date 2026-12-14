@@ -6,7 +6,7 @@ outputs = """
 """
 
 outputs = """
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 elif {argument}:

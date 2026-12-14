@@ -387,7 +387,7 @@ def getChatCode(template, task):
             run_call = ", ".join([f"{var}={var}" for var in inputs])
         signature = f"{template['function_name']}({','.join(inputs)})"
         function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 elif {" and ".join(list(map(inputs_joiner,inputs)))}:
@@ -463,7 +463,7 @@ def getChatCodeSeperate(template, task):
         signature = f"{template['function_name']}({','.join(inputs)})"
         if len(inputs) > 0:
             function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 elif {" and ".join(list(map(inputs_joiner,inputs)))}:
@@ -474,7 +474,7 @@ else:
             """
         else:
             function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 else:
@@ -541,7 +541,7 @@ def getPromptChatTemplateCode(templates, task):
         signature = f"{templates['function_name']}({','.join(inputs)})"
         if len(inputs) > 0:
             function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 elif {" and ".join(list(map(inputs_joiner,inputs)))}:
@@ -552,7 +552,7 @@ else:
             """
         else:
             function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 else:
@@ -601,7 +601,7 @@ def getPromptChatTemplateCodeSeperate(templates, task):
     if inputs == "none":
         signature = f"{templates['function_name']}()"
         function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 else:
@@ -618,7 +618,7 @@ else:
         signature = f"{templates['function_name']}({','.join(inputs)})"
         if len(inputs) > 0:
             function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 elif {" and ".join(list(map(inputs_joiner,inputs)))}:
@@ -629,7 +629,7 @@ else:
             """
         else:
             function_call = f"""
-if not openai_api_key.startswith('sk-'):
+if not openai_api_key:
     st.warning('Please enter your OpenAI API key!', icon='⚠')
     {variable} = ""
 else:
